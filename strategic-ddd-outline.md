@@ -4,15 +4,7 @@
 
 ## Purpose
 
-This document defines the concepts behind strategic Domain-Driven Design — its complementary dimensions (how it relates to *knowledge* and how it guides *action*) and the load-bearing core every other DDD practice depends on. For goal-based routing across the workspace's documents, use the ledger (`ddd-index.md`), which is the entry point.
-
-Related documents:
-
-- `reverse-engineering-guideline.md` — how to discover the current state of a pre-existing codebase.
-- `transition-planning.md` — how to plan improvement from as-is toward a target state.
-- `ddd-index.md` — entry-point ledger for lazy-loading docs by goal.
-
-These documents are self-contained; no notebook or prior memory is assumed when using them.
+This document defines the concepts behind strategic Domain-Driven Design — its complementary dimensions (how it relates to *knowledge* and how it guides *action*) and the load-bearing core every other DDD practice depends on. It is self-contained; no notebook or prior memory is assumed when using it.
 
 ---
 
@@ -96,8 +88,6 @@ Consequences:
 
 Size is not measured by code volume, entity count, service count, screen count, or headcount. A context is not a module, a service, a deployment unit, or a team (Section 2.4).
 
-The operating procedure that applies these properties to evidence is in `reverse-engineering-guideline.md`, Section 5.1.
-
 ---
 
 ## 3. The operational dimension — how strategic DDD guides action
@@ -135,7 +125,7 @@ Evans' distillation principle, in paraphrase: keep the core small, apply top tal
 
 The **Context Map** is the diagram of all bounded contexts and their relationships. It is living documentation of where the language changes and who translates across each change.
 
-The context-mapping patterns (Evans' set, plus Big Ball of Mud as a problem state):
+The context-mapping vocabulary (Evans' patterns, plus Big Ball of Mud):
 
 | Pattern | Meaning | Typical use |
 |---|---|---|
@@ -147,7 +137,7 @@ The context-mapping patterns (Evans' set, plus Big Ball of Mud as a problem stat
 | **Open Host Service (OHS)** | Upstream exposes a public (not necessarily publicly accessible) API for many consumers | A service many consumers integrate with |
 | **Separate Ways** | No integration; contexts evolve independently, accepting duplication | Where integration cost exceeds value |
 | **Partnership** | Coordinated evolution between teams whose success is linked; no shared model required | Two contexts that must move together |
-| **Big Ball of Mud** | A tangled, boundary-less legacy region — a problem state, not a strategy | To be identified, contained, and incrementally carved out |
+| **Big Ball of Mud** | A region that holds business logic but no reliable internal boundary — no term has one meaning, no invariant reads as one policy. Size, age, deployment count, and test coverage are not the property. A problem state, not a pattern. | To be identified, contained, and incrementally carved out |
 
 ### 3.4 Distillation and the Core Domain
 
@@ -205,8 +195,6 @@ EventStorming is a facilitated workshop in which people explore a business domai
 **DDD outputs.** The timeline and hotspots are direct outputs. Distinct business responsibilities suggest **subdomains**; shifts in meaning or rules suggest **candidate bounded contexts** (purpose adds a drift risk, not a seam); design-level command decisions and invariants support **aggregate sketches**; agreed and disputed terms seed a **ubiquitous language**. *None of these is established by the board alone* — they are hypotheses to validate against code and evidence.
 
 **Strengths and limits.** Cross-role discussion exposes implicit rules, exceptions, and conflicting terms. It takes scarce expert time and depends on attendance; duplicate or overly fine-grained events can bury the useful story. A workshop board cannot represent or verify code-scale behavior.
-
-**Reverse-engineering fit.** In code-primary discovery (see `reverse-engineering-guideline.md`), EventStorming is optional and time-boxed: use it after initial code tracing when a consequential exception, manual workaround, disputed term, or policy rationale remains unclear. In this mode the operator is at the center — the model facilitates as EventStorming master and the operator supplies the business insight. Skip it when traces or a few targeted questions suffice. Record reported business practice separately from implemented behavior; check software claims against code and runtime evidence.
 
 ---
 
