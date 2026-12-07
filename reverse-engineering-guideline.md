@@ -349,20 +349,15 @@ Read: a shared table made both services appear bound to the rule. If the couplin
 
 ---
 
-## 8. Heuristics and pitfalls
+## 8. Discovery pitfall
 
-> *What this section is for:* a checkable list of known misapplications — consult it at every review gate.
+> *What this section is for:* the discovery-specific trap that remains after the outline's rules are applied.
+
+Before you record a boundary, apply the tests in Section 5.1 and the distinctions in `strategic-ddd-outline.md` §2.3–§2.4, §2.5, §3.1, and §3.3. Those sections are the home of the category rules; this guide applies them to evidence.
 
 | Trap | Why it hurts | Fix |
 |---|---|---|
 | Waiting for a workshop | Delays collection of evidence that already exists | Start with a case from code, docs, or tickets and use expert input for gaps |
-| Treating services as contexts | A service is not proof of a model | Verify with language and rules |
-| Treating teams as contexts | Teams may own several contexts | Verify with model coherence |
-| Shared tables between services | Hidden coupling | Mark in the map; flag for the improvement phase |
-| Treating a monolith as a mud region | Size, age, or one deployment is not a finding | Require indications from several families (Section 5.3) |
-| Labeling a utility/shared schema "Shared Kernel" | No joint change control | Reclassify as infrastructure |
-| Rewriting to fix architecture | High risk, loses business knowledge | Record the seam for the improvement phase |
-| Forcing a pattern label on an integration | False confidence in the map | Describe factually, mark uncertain |
 
 ---
 
