@@ -14,7 +14,7 @@ The kit is a set of method documents and an agent skill. They run the same analy
 2. **Current state** — `reverse-engineering-guideline.md`: how to map an existing codebase. Start from the code. Produce current-state subdomains, bounded contexts, and a context map. Test each boundary on the language and rules that hold inside it. Use EventStorming only to fill gaps; the operator supplies the business knowledge.
 3. **Transition** — `transition-planning.md`: how to turn current-state findings into a preserve, protect, change plan and an extraction sequence.
 
-Step 2 also carries **shape marks**: `shape-examples/php.md` names each boundary and model shape with its question, the evidence to look for, and an anti/positive PHP pair. A mark supports a weak boundary; it never draws one.
+Step 2 also carries **shape marks**: `shape-examples/php/` gives each boundary and model shape its own PHP file — the question, the evidence to look for, and an anti/positive pair in comments and code. A mark supports a weak boundary; it never draws one.
 
 The ledger, `ddd-index.md`, is the sole entry point. It lists the goals and exactly which documents to load for each.
 
@@ -54,7 +54,7 @@ ddd-index.md                               ledger, sole entry point
 strategic-ddd-outline.md                   concepts
 reverse-engineering-guideline.md           current-state discovery method
 transition-planning.md                     transition and improvement
-shape-examples/php.md                      shape pairs for PHP: question, evidence cue, anti/positive form
+shape-examples/php/                         one shape per PHP file: question, evidence cue, anti/positive pair
 AGENTS.md                                  working conventions for agent sessions
 .pi/skills/ddd-reverse-engineer/SKILL.md   thin project skill
 tools/mmd-verify.sh                        mermaid verification script

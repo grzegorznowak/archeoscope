@@ -20,7 +20,7 @@ To start from a remote repository in Pi, run `/skill:ddd-reverse-engineer https:
 | `strategic-ddd-outline.md` | Concepts: what strategic DDD is, epistemic + operational view, pattern glossary | Understanding terminology / theory |
 | `reverse-engineering-guideline.md` | How-to: build as-is maps (subdomains, bounded contexts, context map) of an existing codebase | Goal: understand the current state |
 | `transition-planning.md` | How-to: turn as-is findings into a preserve / protect / change plan and extraction sequence | Goal: improvement after discovery |
-| `shape-examples/php.md` | Shape pairs for PHP: question, evidence cue, anti/positive form | Marking weak boundaries while mapping the current state in PHP |
+| `shape-examples/php/` | One PHP file per shape: question, evidence cue, anti/positive pair | Marking weak boundaries while mapping the current state in PHP |
 | `ddd-index.md` | This ledger | Always first |
 
 ## Phase flow
@@ -47,10 +47,10 @@ The guideline names code shapes while it traces. The pairs are per stack:
 
 | Stack signal | Surface |
 |---|---|
-| `composer.json`, or PHP source as the primary stack | `shape-examples/php.md` |
+| `composer.json`, or PHP source as the primary stack | `shape-examples/php/` |
 | another stack | use the shape names and questions; no pairs for that stack |
 
-The ledger is the only router. Add a stack with one file and one row here. Do not add a pointer from one surface to another.
+The ledger is the only router. Add a stack with one directory and one row here. Do not add a pointer from one surface to another.
 
 ## Notes
 
