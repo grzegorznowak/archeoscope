@@ -406,6 +406,24 @@ Test each class on the delivered artifact:
 
 The subdomain map, context map, matrix, classification, and shape marks feed `transition-planning.md`.
 
+### 9.1 Reader check
+
+> *What this section is for:* test whether a reader can use the report to connect the map to the code.
+
+A **reader** is a person or a fresh agent session that did not produce the report. Set the task inputs before the check. Give the reader the task, the report, and access to the sampled code and linked sources at the revisions the report cites. The reader works read-only. Do not give the reader a walkthrough, expected answers, or notes outside the report.
+
+| Task | Input | What the reader must show |
+|---|---|---|
+| **Code to map** | Files or functions from several in-scope areas. Include a likely boundary and an area the analysis did not trace, if available. | For each sample, cite the bounded context that owns the behavior and the subdomain it serves. If the code carries behavior from several contexts, explain which behavior belongs to each. Identify shared infrastructure instead of assigning it to a business context without evidence. |
+| **Map to code** | One bounded context from the report. | Find one code location where the context makes a decision it owns. Cite the decision and the evidence for ownership. A folder name is not enough. |
+| **Across a boundary** | Two code locations in one workflow the analysis traced. | Explain whether the flow crosses a bounded context. If it does, show what crosses and who owns the relevant decisions. A call alone does not establish a boundary. |
+
+Use at least two independent readers with different tasks. Use **Code to map** and at least one other task. If the run cannot meet this minimum, record the limit and mark the check incomplete.
+
+For each answer, cite the report and the relevant source. If the report does not establish an answer, do not infer one from a file name or fill the gap with a new analysis. Record whether the report states the limit or leaves a gap. A stated limit is not evidence of coverage. Record contradictions separately.
+
+Record each task, its inputs, and the reader's result in the run notes. Fix broken links and contradictory claims. If a promised area has no answer, add evidence or state the limit. Give affected tasks to a fresh reader after corrections. Run the check before returning the report.
+
 ---
 
 ## 10. References
