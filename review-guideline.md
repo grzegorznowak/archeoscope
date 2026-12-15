@@ -1,14 +1,10 @@
 # Change Review Guideline — Test a Change Against the Big Picture
 
-> Scope: this document reviews one change against an existing current-state big picture. It does not build the map, and it does not plan a target state. Discovery is `reverse-engineering-guideline.md`; improvement is `transition-planning.md`.
+> Scope: this document guides a reviews of a PR guided by an existing current-state big picture. 
 
 ---
 
-## 1. When to use this
-
-> *What this section is for:* the trigger, the required inputs, and the output.
-
-Load this document when you must review a change: a pull request, a patch series, a branch diff, or a proposed flow. The change can be small or large. The review answers seven questions:
+## 1. Main considerations for the review
 
 - Does the change place domain logic where no bounded context owns it?
 - Does it duplicate a rule that another context already owns?
@@ -17,6 +13,8 @@ Load this document when you must review a change: a pull request, a patch series
 - Does the stated scope match the bounded contexts the change actually affects?
 - Does it touch a surface the map missed?
 - Does it create or repeat a known anti-shape?
+- Does it pollute domain logic into views
+- Does it contain cycles between components or dependencies
 
 Inputs: one change reference and one or more big-picture maps. Output: a findings ledger with evidence and provenance, optional diagrams, and review notes that are either diff-anchored or standalone.
 
@@ -199,44 +197,28 @@ A check-then-write with no schema constraint is a suspect. A writer outside the 
 
 #### 5.3.3 Shape marks
 
-Apply the shape-mark method in `reverse-engineering-guideline.md` §5.1, **Shape marks**. It defines the anti-shapes, the boundary and model split, the stack surface, and the evidence rule. Use the surface the index names for the project's stack.
+Use the shape-mark method listed in `reverse-engineering-guideline.md` §5.1, **Shape marks**. It defines the anti-shapes that we want to 
+not let pass through our sieve. 
 
-Review adds two rules:
-
-- a change that creates or worsens a mark is a finding;
-- a change that removes a mark is a correction to the map.
-
-Record the shape name in the `Shape mark` field. Use the `Evidence` and `Confidence` fields for its path, source, and confidence.
+For any hit, record the shape name in the `Shape mark` field. Use the `Evidence` and `Confidence` fields for its path, source, and confidence.
 
 ### 5.4 Trace the data lifecycle
 
 > *What this section is for:* find the gaps that the diff cannot show.
 
-Do this for every change that writes, moves, copies, or deletes data. Follow:
-
-- **write path**: entry point, validation, persistence, derived rows;
-- **observability**: logs, notifications, exports, analytics, audit;
-- **erasure and retention**: what key selects the rows? If the key changes, do old rows remain?
-- **downstream consumers**: marketing, payments, support, reporting, other services;
-- **re-keying and backfill**: does the change migrate old rows, or only new ones?
+Construct a sequence diagram for every process added/changed with the PR, e2e. Spawn one sub agent per each process to drill into it deep.
 
 A lifecycle gap is often invisible in the diff. State each hop with a source.
 
-### 5.5 Second read with sequence diagrams
-
-> *What this section is for:* expose divergence across writers that a linear diff read hides.
-
-Use a diagram when a diff read cannot show divergence across writers or a hidden dependency. Draw one sequence per invariant story. Mark the flawed line and end with a problem note.
-
-Render every block with the repository's diagram checker. Open the rendered image. Check that:
+Check every diagram with the checker. Check that:
 
 - every participant appears;
 - the text is legible;
 - labels match the code terms.
+- everything renders
 
-A diagram proves that a flow exists in the model, not in production. Record it as observed or inferred.
 
-### 5.6 Reconcile with the map
+### 5.5 Reconcile with the map
 
 > *What this section is for:* compare two independent lists without hiding the gaps.
 
@@ -250,7 +232,7 @@ Report coverage, not agreement. A review that reports only matches hides the gap
 
 Also record **map corrections**: claims in the map that the code disproves. Use `path:line` and a short quote. A correction is a first-class artifact, not a footnote.
 
-### 5.7 Build the findings ledger
+### 5.6 Build the findings ledger
 
 > *What this section is for:* one claim, one evidence chain, one delivery decision.
 
@@ -275,7 +257,7 @@ Rules:
 - keep a corrections appendix for claims that failed a re-read;
 - drop a claim that cannot cite code, schema, test, or runtime evidence.
 
-### 5.8 Human checkpoint
+### 5.7 Human checkpoint
 
 > *What this section is for:* confirm the delivery before anything is posted.
 
@@ -283,7 +265,7 @@ Present the shortlist: ID, anchor, one-line claim. No full detail.
 
 Ask for the set, the grouping, the language, and inline versus consolidated delivery. Post only after confirmation. A finding that is true but not requested stays in the ledger.
 
-### 5.9 Deliver the review
+### 5.8 Deliver the review
 
 > *What this section is for:* put each finding where a reader can act on it.
 
